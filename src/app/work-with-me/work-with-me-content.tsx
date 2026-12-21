@@ -10,6 +10,7 @@ import Link from "next/link";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { ContactForm } from "@/components/contact-form";
 import { Button } from "@/components/ui/button";
+import { INKIND_STATS } from "@/lib/data/inkind-stats";
 import { useAnimationVariants } from "@/lib/hooks/use-animation-variants";
 
 const phases = [
@@ -44,7 +45,7 @@ const phases = [
         description:
             "I build with Claude Code and my own agent infrastructure, and nothing merges on the model's say-so. In most of my projects the model was one piece; most of the work was around it.",
         details: [
-            "184 Liquid tests and 146 Rails tests on the first-reward journey work sample",
+            `${INKIND_STATS.liquidTests} Liquid tests and ${INKIND_STATS.railsTests} Rails tests on the first-reward journey work sample`,
             "A storefront taken from no test suite to 195 tests",
             "A person approves or edits every AI-drafted customer reply before it sends",
         ],

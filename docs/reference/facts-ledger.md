@@ -91,9 +91,9 @@ Left off the site: seven 2022 React, Redux, and Next.js intro courses.
 
 ## First-reward journey (inKind work sample)
 
-| Fact         | Value                                      | Status    | Notes                                           |
-| ------------ | ------------------------------------------ | --------- | ----------------------------------------------- |
-| Liquid tests | 184                                        | Counted   | `docs/verification.md` in the repo, 2026-11-06. |
-| Rails tests  | 146                                        | Counted   | `ARCHITECTURE.md` in the repo.                  |
-| SQL checks   | 11 of 11 passing                           | Counted   | README walkthrough 1.                           |
-| Disclaimer   | Fictional data, not affiliated with inKind | Confirmed | Goes wherever the work is named.                |
+| Fact         | Value                                      | Status    | Notes                                                                                                                        |
+| ------------ | ------------------------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Liquid tests | 165                                        | Counted   | `docs/verification.md` in the repo, 2026-12-20.                                                                              |
+| Rails tests  | 190                                        | Counted   | `docs/verification.md` in the repo, 2026-12-20.                                                                              |
+| SQL checks   | 13 checks, 11 recorded passing             | Counted   | `sql/03_checks.sql` vs `sql/results/03_checks_2026-11-01.csv`. The two `experiment_bucket` checks were added after that run. |
+| Disclaimer   | Fictional data, not affiliated with inKind | Confirmed | Goes wherever the work is named.                                                                                             |

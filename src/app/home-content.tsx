@@ -11,6 +11,7 @@ import Link from "next/link";
 import aaronPortrait from "@/assets/images/aaron-portrait.webp";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { Button } from "@/components/ui/button";
+import { INKIND_STATS, SQL_CHECK_SUMMARY } from "@/lib/data/inkind-stats";
 import { technologiesData } from "@/lib/data/technologies";
 import { useAnimationVariants } from "@/lib/hooks/use-animation-variants";
 
@@ -29,9 +30,9 @@ const featuredProjects = [
         description:
             "A restaurant rewards app was holding $25 for me and I still ended up on Google Maps. I built the message that should have reached me: a Snowflake data contract, Liquid that aborts when the data is wrong, a Braze trial, and a Rails outbox. Fictional data, not affiliated with inKind.",
         stats: [
-            { value: "184", label: "Liquid Tests" },
-            { value: "146", label: "Rails Tests" },
-            { value: "11/11", label: "SQL Checks Passing" },
+            { value: String(INKIND_STATS.liquidTests), label: "Liquid Tests" },
+            { value: String(INKIND_STATS.railsTests), label: "Rails Tests" },
+            { value: SQL_CHECK_SUMMARY, label: "SQL Checks" },
         ],
         href: "/projects/inkind-first-reward-journey",
         cta: "View project",

@@ -34,7 +34,7 @@ export const diagrams = {
     VIEW -. "CDI: rows with a<br/>newer UPDATED_AT" .-> PROF
     MSG --> USER(["Push or email"])`,
     canvas: `flowchart TD
-    A(["Entry<br/>saves a restaurant<br/>reward unused"]) --> B["Control split<br/>10% get nothing"]
+    A(["Entry<br/>saves a restaurant<br/>reward unused"]) --> B["Bucket filter<br/>experiment_bucket 10 to 19<br/>at ramp step 1; 0 to 9 held out"]
     B --> C["Delay<br/>until 4:30 PM user's local time"]
     C --> D{"Audience Path<br/>Push Enabled?"}
     D -->|"yes"| E["Push<br/>Your $25 toward a $50+ meal<br/>at the restaurant you saved"]

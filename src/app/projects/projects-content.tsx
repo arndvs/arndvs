@@ -9,6 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { INKIND_STATS, SQL_CHECK_SUMMARY } from "@/lib/data/inkind-stats";
 import { useAnimationVariants } from "@/lib/hooks/use-animation-variants";
 
 const projects = [
@@ -22,9 +23,9 @@ const projects = [
             "A Braze first-reward journey built end to end from one missed dinner: a Snowflake data contract, Liquid that stops itself when the data is wrong, and a Rails outbox. Fictional data, not affiliated with inKind.",
         tags: ["Braze", "Liquid", "Snowflake", "Cloud Data Ingestion", "Rails", "pytest"],
         stats: [
-            { value: "184", label: "Liquid Tests" },
-            { value: "146", label: "Rails Tests" },
-            { value: "11/11", label: "SQL Checks" },
+            { value: String(INKIND_STATS.liquidTests), label: "Liquid Tests" },
+            { value: String(INKIND_STATS.railsTests), label: "Rails Tests" },
+            { value: SQL_CHECK_SUMMARY, label: "SQL Checks" },
         ],
         href: "/projects/inkind-first-reward-journey",
         link: "https://github.com/arndvs/inkind-first-reward-journey",

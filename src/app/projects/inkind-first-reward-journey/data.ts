@@ -1,3 +1,4 @@
+import { INKIND_STATS, SQL_CHECK_SUMMARY } from "@/lib/data/inkind-stats";
 import type { PageData } from "@/lib/types/case-study";
 
 import type { DiagramKey } from "./diagrams";
@@ -11,11 +12,11 @@ export const pageData: PageData<DiagramKey> = {
         tagline:
             "A restaurant rewards app was holding $25 for me, and I still ended up on Google Maps. This is the message that should have reached me, built end to end: a Snowflake data contract, a Braze Canvas, Liquid that stops itself when the data is wrong, and a Rails outbox.",
         stats: [
-            { label: "Liquid Tests", value: "184" },
-            { label: "Rails Tests", value: "146" },
-            { label: "SQL Checks Passing", value: "11/11" },
-            { label: "Content Blocks", value: "17" },
-            { label: "Walkthrough Videos", value: "3" },
+            { label: "Liquid Tests", value: String(INKIND_STATS.liquidTests) },
+            { label: "Rails Tests", value: String(INKIND_STATS.railsTests) },
+            { label: "SQL Checks", value: SQL_CHECK_SUMMARY },
+            { label: "Content Blocks", value: String(INKIND_STATS.contentBlocks) },
+            { label: "Walkthrough Videos", value: String(INKIND_STATS.walkthroughs) },
         ],
         cta: { text: "Read the Walkthrough", href: "/blog/inkind-first-reward-journey" },
         screenshotSrc: "/projects/inkind-first-reward-journey/hero.jpg",
@@ -59,15 +60,15 @@ export const pageData: PageData<DiagramKey> = {
             },
             {
                 title: "Journey",
-                description: "Entry, filters, timing, exits, and a 10% control group",
+                description: "Entry, filters, timing, exits, a 10% bucket holdout, and a ramp",
             },
             {
                 title: "Message",
-                description: "17 Content Blocks shared by the push and the email",
+                description: `${INKIND_STATS.contentBlocks} Content Blocks shared by the push and the email`,
             },
             {
                 title: "Warehouse",
-                description: "Sample data, the sync view, and 11 pass/fail checks",
+                description: `Sample data, the sync view, and ${SQL_CHECK_SUMMARY}`,
             },
             {
                 title: "Backend",
@@ -89,7 +90,7 @@ export const pageData: PageData<DiagramKey> = {
                 "A referred user who saves a restaurant has shown intent, has never paid, and still has a reward to use. The general brand emails treat that person the same as everyone else. The journey needs to reach them once at the moment dinner plans get made, follow up once, and stop the moment they buy.",
             diagramKey: "canvas",
             walkthrough: [
-                "Users enter when they save a restaurant while their referral reward is unused and they have no first purchase. Ten percent are held out as a control group to measure lift, and a re-entering user stays in the same group.",
+                "Users enter when they save a restaurant while their referral reward is unused and they have no first purchase. Buckets 0 to 9, ten percent of users, are held out so the journey can be measured against doing nothing, and a re-entering user stays in the same bucket. Treatment starts at buckets 10 to 19 and widens in steps, each with a guardrail check and a stop rule.",
                 "The first message waits until 4:30 PM in the user's local time. Push carries it when push is enabled, and email carries the same message when it isn't.",
                 "Anyone who has not bought within three days gets one follow-up on the next Friday at 4:30 PM, on the other channel when that is allowed. Any purchase exits the journey, and a user is eligible again after 30 days.",
                 "A second, smaller Canvas catches new users who keep opening the app without saving. It is separate because entry filters apply to every trigger in a Canvas, so a session filter on the save Canvas would also block savers.",
@@ -111,8 +112,8 @@ export const pageData: PageData<DiagramKey> = {
                 "The message reads the reward attributes before anything else. If there is no unused reward, the amount is zero, or the minimum is missing, it calls abort_message with the reason and nothing is sent.",
                 "The abort sits in the message, not in a Content Block, so anyone reading the message sees the stop.",
                 "If the saved restaurant is found in the Catalog, the message features it. If not, it falls back to a generic hero and a Connected Content call for places nearby. That call is not retried, because with a retry Braze aborts the message after repeated failures instead of falling back.",
-                "The push and the email use the same logic blocks, and a parity test checks that both make the same offer. The repo has 184 Liquid tests covering blocks, messages, parity, nesting, and golden cards.",
-                "I loaded the blocks into a Braze trial by hand and previewed them against test users: the $25 user, a $12.50 user, and a zero-reward user that aborts with its reason. Preview only, nothing was sent.",
+                `The push and the email use the same logic blocks, and a parity test checks that both make the same offer. The repo has ${INKIND_STATS.liquidTests} Liquid tests covering blocks, messages, parity, nesting, and golden cards.`,
+                "I loaded the blocks into a Braze trial by hand and previewed them against test users: the $25 user, a $12.50 user, and a zero-reward user that aborts with its reason. Preview only, nothing was sent. The trial expired on 2026-12-20, so that preview is history rather than something you can rerun.",
             ],
             embed: {
                 src: "/visuals/inkind-message-logic/index.html?embed=1",
@@ -135,7 +136,7 @@ export const pageData: PageData<DiagramKey> = {
                 "Each delivery is built once and stored. A retry resends the stored payload, so a second attempt can't differ from the first or double-count.",
                 "The client's default mode is record. Nothing in the repo calls Braze, because no live send has been approved.",
                 "Every 10 minutes an export job MERGEs new and changed rows into Snowflake, and the sync view reads them. The export marks a row as exported only after a successful MERGE, so a failed export is retried and not skipped.",
-                "The repo has 146 Rails tests, plus Brakeman and RuboCop, and 11 pass/fail SQL checks that run in a Snowflake worksheet.",
+                `The repo has ${INKIND_STATS.railsTests} Rails tests, plus Brakeman and RuboCop, and ${SQL_CHECK_SUMMARY} that run in a Snowflake worksheet. A reconcile task compares the exported keys with the warehouse, and a backfill sends saved restaurants for existing users in paced batches.`,
             ],
             insight: {
                 title: "Agents draft, tests decide",
@@ -176,6 +177,18 @@ export const pageData: PageData<DiagramKey> = {
                 "With a retry, Braze aborts the message after repeated failures. Without one, the message falls back to the generic copy and still goes out.",
         },
         {
+            decision: "A bucket holdout, not a control split step",
+            alternatives: "A control split step inside the Canvas",
+            reasoning:
+                "A control split is a Canvas setting the repo cannot see. The holdout is a warehouse-computed bucket, so the same rule applies to both Canvases, the measurement query reads it, and a drift check can compare the entry filter with a Braze export.",
+        },
+        {
+            decision: "The Canvas lives in the repo as desired state",
+            alternatives: "Configure it in Braze and document it in prose",
+            reasoning:
+                "A Canvas configured only in the UI cannot be reviewed or diffed. The repo holds the entry trigger, filters, steps and exit as JSON, and a drift check reports where a Braze export disagrees. The export does not carry delay times, the conversion window or re-entry, so those stay documented rather than checked.",
+        },
+        {
             decision: "Record mode is the default",
             alternatives: "Send to a Braze workspace from the repo",
             reasoning: "No live send has been approved. The Braze trial covers rendering only.",
@@ -185,7 +198,11 @@ export const pageData: PageData<DiagramKey> = {
     learnings: [
         {
             title: "What the Braze trial taught me",
-            body: "The trial pushed back in useful places: importing array attributes by CSV, Connected Content being blocked, and a cap of 8 Content Blocks against the 17 in the repo. Each limit changed how I tested, and each is written down in the repo.",
+            body: `The trial pushed back in useful places: importing array attributes by CSV, Connected Content being blocked, and a cap of 8 Content Blocks against the ${INKIND_STATS.contentBlocks} in the repo. Each limit changed how I tested, and each is written down in the repo. The trial expired on 2026-12-20, so the previews are history now.`,
+        },
+        {
+            title: "A holdout you can widen safely",
+            body: `Buckets 0 to 9 never enter either Canvas, so the journey can be measured against doing nothing. Treatment starts at buckets 10 to 19 and widens to 10 to 49 and then 10 to 99, seven days per step. Each step is a go/no-go call against two guardrails: unsubscribes at most ${INKIND_STATS.guardrails.unsubscribePercent}% and push opt-outs at most ${INKIND_STATS.guardrails.pushOptOutPercent}% of those sent. A breach stops the ramp at its current width. The bucket range lives in the repo next to the Canvas, and a drift check compares it with a Braze export, so a step widened in Braze without a repo change is reported.`,
         },
         {
             title: "Open: a payment can't be reversed yet",
@@ -199,16 +216,16 @@ export const pageData: PageData<DiagramKey> = {
 
     metrics: {
         hero: [
-            { value: 184, label: "Liquid Tests" },
-            { value: 146, label: "Rails Tests" },
-            { value: 11, label: "SQL Checks" },
-            { value: 17, label: "Content Blocks" },
+            { value: INKIND_STATS.liquidTests, label: "Liquid Tests" },
+            { value: INKIND_STATS.railsTests, label: "Rails Tests" },
+            { value: INKIND_STATS.sqlChecks, label: "SQL Checks" },
+            { value: INKIND_STATS.contentBlocks, label: "Content Blocks" },
         ],
         supporting: [
-            { value: 2, label: "Canvases" },
+            { value: INKIND_STATS.canvases, label: "Canvases" },
             { value: 2, label: "Channels" },
-            { value: 10, label: "Control Group", suffix: "%" },
-            { value: 3, label: "Walkthrough Videos" },
+            { value: INKIND_STATS.holdoutPercent, label: "Holdout", suffix: "%" },
+            { value: INKIND_STATS.walkthroughs, label: "Walkthrough Videos" },
         ],
     },
 
