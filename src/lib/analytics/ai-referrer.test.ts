@@ -33,7 +33,7 @@ describe("ctaFor", () => {
     it("names the links that lead toward a conversation", () => {
         expect(ctaFor("/work-with-me", origin)).toBe("work_with_me");
         expect(ctaFor("mailto:aaron@arndvs.com", origin)).toBe("email");
-        expect(ctaFor("https://github.com/arndvs/soap-scribe", origin)).toBe("github");
+        expect(ctaFor("https://github.com/arndvs/ctrlshft", origin)).toBe("github");
         expect(ctaFor("https://linkedin.com/in/arndvs", origin)).toBe("linkedin");
     });
 
