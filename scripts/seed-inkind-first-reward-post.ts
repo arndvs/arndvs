@@ -33,7 +33,8 @@ SELECT
                                     TRIM(TO_VARCHAR(r.amount, '9999990.00'))),
                                 NULL),
     'first_reward_min_spend', IFF(r.redeemed_at IS NULL, r.min_spend::INT, NULL),
-    'first_transaction_at',   t.first_at   -- NULL = never paid
+    'first_transaction_at',   t.first_at,  -- NULL = never paid
+    'experiment_bucket',      MOD(TO_NUMBER(SUBSTR(MD5('first-reward-v1:' || r.user_id), 1, 8), 'XXXXXXXX'), 100)  -- 0 to 9 = holdout
   ) AS PAYLOAD
 FROM rewards r
 LEFT JOIN (
@@ -113,7 +114,7 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
         ),
         image(
             img.journey,
-            "Flowchart of the first-reward Canvas: a saved restaurant enters, filters check for an unused reward, the send waits for 4:30 PM local, then push or email, a three-day wait, a purchase check, and a Friday follow-up before exit. A 10% control group gets no message.",
+            "Flowchart of the first-reward Canvas: a saved restaurant enters, filters check for an unused reward, the send waits for 4:30 PM local, then push or email, a three-day wait, a purchase check, and a Friday follow-up before exit. Buckets 0 to 9, ten percent of users, are held out and get no message.",
             "The main Canvas. Any purchase exits it at any step.",
         ),
         p(
@@ -144,19 +145,19 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
             '**The display amount is formatted once, in the warehouse.** Whole dollars show as "25" and amounts with cents as "12.50", stored as text. The message template never formats money.',
         ),
         p(
-            "The last of the 11 checks shows a bug on purpose. One synthetic user paid on October 14, but the record didn't land in the warehouse until the 27th. If the sync's `UPDATED_AT` comes from when the purchase happened, a sync that already ran skips the late row, and Braze never learns the user paid. They keep getting \"your reward is waiting.\" It doesn't take thirteen days: a record an hour late, across a sync, is skipped the same way. The fix is to stamp `UPDATED_AT` with when the row arrived in the warehouse.",
+            "The last of the 13 checks shows a bug on purpose. One synthetic user paid on October 14, but the record didn't land in the warehouse until the 27th. If the sync's `UPDATED_AT` comes from when the purchase happened, a sync that already ran skips the late row, and Braze never learns the user paid. They keep getting \"your reward is waiting.\" It doesn't take thirteen days: a record an hour late, across a sync, is skipped the same way. The fix is to stamp `UPDATED_AT` with when the row arrived in the warehouse.",
         ),
         todoClip(
-            "the 11 Snowflake checks running, with check 11 catching the late row",
+            "the 13 Snowflake checks running, with check 13 catching the late row",
             "10 to 20 seconds, muted, cut from walkthrough 1.",
         ),
         p(
-            "All 11 checks pass in a clean Snowflake account, and walkthrough 1 runs them on camera.",
+            "Eleven of the 13 checks passed in a clean Snowflake account on 2026-11-01, and walkthrough 1 runs them on camera. The two `experiment_bucket` checks were added after that run and have not been run in Snowflake.",
         ),
         youtube(
             "OnmBVC8vrwE",
             "Walkthrough 1: the SQL running in Snowflake",
-            "Walkthrough 1 (4:42): synthetic users, the view Braze would read, 11 of 11 checks passing.",
+            "Walkthrough 1 (4:42): synthetic users, the view Braze would read, 13 checks with 11 recorded passing.",
         ),
 
         // ── The message ──
@@ -184,10 +185,10 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
             'The nearby-restaurants lookup is optional, so it\'s built to fail quietly. If the call fails or returns nothing, the email falls back to a "Find a spot near you" button instead of breaking.',
         ),
         p(
-            "The Liquid has 184 tests that run in CI. They render every block and message against fixture users: a saved restaurant, a saved ID missing from the Catalog, nothing saved, the recommendations call down, a $12.50 reward, long restaurant names that have to fit a push. One parity test makes sure the email and the push always make the same offer, because it's easy for a person or an agent to update one and forget the other. Another fails if any email loads an image from outside the repo.",
+            "The Liquid has 165 tests that run in CI. They render every block and message against fixture users: a saved restaurant, a saved ID missing from the Catalog, nothing saved, the recommendations call down, a $12.50 reward, long restaurant names that have to fit a push. One parity test makes sure the email and the push always make the same offer, because it's easy for a person or an agent to update one and forget the other. Another fails if any email loads an image from outside the repo.",
         ),
         todoClip(
-            "the 184 Liquid tests running and passing in the terminal",
+            "the 165 Liquid tests running and passing in the terminal",
             "10 to 15 seconds, muted. The green summary line is the point.",
         ),
 
@@ -292,12 +293,15 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
             "Walkthrough 3: a payment flowing from Rails to Snowflake",
             "Walkthrough 3 (4:30): a payment recorded once in the outbox, exported with a MERGE, and the reward going to null in the CDI preview. Record mode, nothing sent to Braze.",
         ),
-        p("The Rails app has 146 tests."),
+        p(
+            "Two tasks keep the two paths honest. `bin/rails warehouse:reconcile` prints the keys Rails exported that the warehouse doesn't have, and `bin/rails braze:backfill` sends saved restaurants for users who were already in the app, in paced batches that resume from a checkpoint. Both read only what they need, and neither runs against a live workspace.",
+        ),
+        p("The Rails app has 190 tests."),
 
         // ── How it was built ──
         h2("How it was built: agents draft, tests decide"),
         p(
-            "I built this in about a week, from October 26 to November 2: 11 merged pull requests and about 70 commits. Most of the code was drafted by AI coding agents running in my own setup, [ctrl+shft](https://github.com/arndvs/ctrlshft). That's only a fair thing to say because of what sits around the agents.",
+            "I built the first version in about a week, from October 26 to November 2: 11 merged pull requests and about 70 commits. Most of the code was drafted by AI coding agents running in my own setup, [ctrl+shft](https://github.com/arndvs/ctrlshft). That's only a fair thing to say because of what sits around the agents. Two audit rounds and a docs pass came after, which is where the current counts come from.",
         ),
         p("The flow for each piece of work was the same:"),
         li("number", '**A ticket** with the goal, the files in scope, and what "done" means.'),
@@ -308,7 +312,7 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
         li("number", "**The agent drafts** on a branch and opens a pull request."),
         li(
             "number",
-            "**CI decides.** The 184 Liquid tests and the 146 Rails tests run on every pull request. If one fails, the PR doesn't merge, no matter how good the diff looks. The 11 SQL checks need a Snowflake account, so I run those by hand in a worksheet.",
+            "**CI decides.** The 165 Liquid tests and the 190 Rails tests run on every pull request. If one fails, the PR doesn't merge, no matter how good the diff looks. The 13 SQL checks need a Snowflake account, so I run those by hand in a worksheet.",
         ),
         li(
             "number",
@@ -323,7 +327,7 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
             "Two short screenshots or a 10-second clip: the red run, then the green one.",
         ),
         p(
-            'At the end I ran a separate agent as an auditor, with no context from the build, and asked it to find real problems. I checked every finding by hand against the code. Some were wrong: it flagged a JWT that "never refreshes" when it does, and it called the late-arrival bug in check 11 critical when that bug is there on purpose, to show the check catching it. Five findings were real, and those five were fixed.',
+            'At the end I ran a separate agent as an auditor, with no context from the build, and asked it to find real problems. I checked every finding by hand against the code. Some were wrong: it flagged a JWT that "never refreshes" when it does, and it called the late-arrival bug in check 13 critical when that bug is there on purpose, to show the check catching it. Five findings were real, and those five were fixed.',
         ),
         p(
             "That's the pattern I'd bring to campaign QA: let agents do the volume, and make the checks strict enough that a wrong change can't get through.",
@@ -335,7 +339,7 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
             "After the first version shipped, I ran a simple check against the design: everything a user can create, they should also be able to change or remove. Saved restaurants failed it. A user could save a place and never drop it, and the Braze profile had the same problem: `saved_restaurants` could only grow, so a message could keep naming a restaurant the user had given up on.",
         ),
         p(
-            "The fix went in one slice at a time, each starting with a failing test: the model writes a `restaurant_unsaved` event, the payload carries the remaining list, the delivery can be resent, and the console gets a Remove button. Nine new Rails tests and four new Liquid cases, which is where the 146 and 184 come from.",
+            "The fix went in one slice at a time, each starting with a failing test: the model writes a `restaurant_unsaved` event, the payload carries the remaining list, the delivery can be resent, and the console gets a Remove button. Nine new Rails tests and four new Liquid cases, which is where the 190 and 165 come from.",
         ),
         p("The tests and a walk through the flow found two problems the design hadn't covered:"),
         li(
@@ -367,7 +371,7 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
         ),
         li(
             "bullet",
-            "**A measured result.** The 10% control group is already in both Canvases. The number that matters is first-reward use within 14 days against that control, then whether people come back for a second visit.",
+            "**A measured result.** The 10% holdout is already in both Canvases, and the ramp is written down next to them. The number that matters is first-reward use within 14 days against the holdout, then whether people come back for a second visit.",
         ),
         li(
             "bullet",
