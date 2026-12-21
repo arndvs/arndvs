@@ -33,6 +33,23 @@ describe("flowChart", () => {
         expect(nodeIds.has("view-survey")).toBe(true);
     });
 
+    it("draws the log-in link to the password reset it needs", () => {
+        const { chart, nodeIds } = flowChart(derive(fromPreset("tester")), LIGHT_FILLS);
+        const login = nodeIds.get("login");
+        const reset = nodeIds.get("password-reset");
+
+        expect(reset).toBeDefined();
+        expect(chart).toContain(`${login} -->|Forgot password| ${reset}`);
+    });
+
+    it("labels the landing page's links with the invite text", () => {
+        const { chart, nodeIds } = flowChart(derive(fromPreset("tester")), LIGHT_FILLS);
+        const landing = nodeIds.get("landing");
+
+        expect(chart).toContain(`${landing} -->|Sign up| ${nodeIds.get("signup")}`);
+        expect(chart).toContain(`${landing} -->|Log in| ${nodeIds.get("login")}`);
+    });
+
     it("strips characters Mermaid or HTML would read from screen names typed by visitors", () => {
         const product = fromPreset("tester");
         product.choices.manualScreens.push({

@@ -66,8 +66,14 @@ export const flowChart = (
         lines.push(`  ${a} -->${verb ? `|${label(verb)}|` : ""} ${b}`);
     };
 
-    edge("landing", "signup");
-    edge("landing", "login");
+    // Every edge the screens declare as an invite, labeled with the invite text.
+    // The standard screens' invites replace the hardcoded landing/signup/login
+    // edges, so a screen that gains an invite is drawn without touching this file.
+    for (const screen of derived.screens) {
+        for (const invite of screen.invites ?? []) {
+            edge(screen.id, invite.target, invite.label);
+        }
+    }
     for (const role of derived.entities.filter((entity) => entity.isRole)) {
         edge("signup", `profile-${role.id}`);
         edge("login", `profile-${role.id}`);

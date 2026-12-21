@@ -22,6 +22,7 @@ const RULE_LABEL: Record<Screen["ruleId"], string> = {
     defaults: "default",
     crud: "edit rule",
     walk: "walkthrough",
+    invites: "invite",
     cardinality: "one or many",
     trace: "trace",
     manual: "by hand",

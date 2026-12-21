@@ -2,6 +2,7 @@ import { cardinality } from "./cardinality";
 import type { RuleModule } from "./context";
 import { crud } from "./crud";
 import { defaults } from "./defaults";
+import { invites } from "./invites";
 import { signals } from "./signals";
 import { stories } from "./stories";
 import { storyCheck } from "./story-check";
@@ -16,6 +17,7 @@ export const RULE_MODULES: readonly RuleModule[] = [
     defaults,
     crud,
     walk,
+    invites,
     cardinality,
     trace,
 ];
