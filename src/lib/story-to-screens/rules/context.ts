@@ -1,5 +1,6 @@
 import type {
     Finding,
+    Invite,
     Relationship,
     RuleId,
     Screen,
@@ -46,6 +47,7 @@ export type RuleContext = {
         entity: string | null,
         ruleId: Screen["ruleId"],
         sources?: ScreenSource[],
+        invites?: Invite[],
     ) => boolean;
     addFinding: (finding: Omit<Finding, "status">) => void;
     /** Records what the rule added and how many screens exist now. */

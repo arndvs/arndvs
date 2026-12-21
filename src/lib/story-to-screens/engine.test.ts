@@ -43,6 +43,7 @@ const GOLDEN: Record<string, { screens: string[]; findings: string[] }> = {
             "login",
             "new-profile",
             "new-study",
+            "password-reset",
             "profile-company",
             "profile-tester",
             "signup",
@@ -61,6 +62,7 @@ const GOLDEN: Record<string, { screens: string[]; findings: string[] }> = {
             "crud:profile",
             "crud:study",
             "defaults",
+            "invites:login:password-reset",
             "signals:create",
             "walk:answer",
             "walk:applicant",
@@ -77,6 +79,7 @@ const GOLDEN: Record<string, { screens: string[]; findings: string[] }> = {
             "new-call",
             "new-post",
             "new-question",
+            "password-reset",
             "profile-member",
             "signup",
             "view-call",
@@ -85,7 +88,14 @@ const GOLDEN: Record<string, { screens: string[]; findings: string[] }> = {
             "view-post",
             "view-question",
         ],
-        findings: ["crud:call", "crud:post", "crud:question", "defaults", "signals:ask"],
+        findings: [
+            "crud:call",
+            "crud:post",
+            "crud:question",
+            "defaults",
+            "invites:login:password-reset",
+            "signals:ask",
+        ],
     },
     clinic: {
         screens: [
@@ -96,6 +106,7 @@ const GOLDEN: Record<string, { screens: string[]; findings: string[] }> = {
             "login",
             "new-count",
             "new-number",
+            "password-reset",
             "profile-front desk",
             "profile-manager",
             "profile-owner",
@@ -113,6 +124,7 @@ const GOLDEN: Record<string, { screens: string[]; findings: string[] }> = {
             "crud:count",
             "crud:number",
             "defaults",
+            "invites:login:password-reset",
             "signals:work",
             "walk:visit",
         ],
@@ -288,6 +300,37 @@ describe("rule toggles", () => {
         expect(derived.findings.some((finding) => finding.id === "defaults")).toBe(false);
     });
 
+    it.each(PRESETS.map((preset) => preset.id))(
+        "gives every product a password reset behind the log-in link (%s)",
+        (id) => {
+            const derived = derive(fromPreset(id));
+            const reset = derived.screens.find((screen) => screen.id === "password-reset");
+
+            expect(reset).toMatchObject({ name: "Password reset", type: "auth" });
+            expect(derived.findings.map((finding) => finding.id)).toContain(
+                "invites:login:password-reset",
+            );
+        },
+    );
+
+    it("drops the password reset and its finding when invites is off", () => {
+        const derived = derive(withRulesOff("tester", "invites"));
+
+        expect(derived.screens.map((screen) => screen.id)).not.toContain("password-reset");
+        expect(derived.findings.some((finding) => finding.ruleId === "invites")).toBe(false);
+        expect(derived.steps.some((step) => step.ruleId === "invites")).toBe(false);
+    });
+
+    it("adds a screen for an invite whose target is missing, and only once", () => {
+        const product = fromPreset("tester");
+        product.choices.manualScreens.push({ id: "manual-1", name: "Billing" });
+        const derived = derive(product);
+
+        // The standard screens' invites all resolve, so nothing is added twice.
+        expect(derived.screens.filter((screen) => screen.id === "password-reset")).toHaveLength(1);
+        expect(derived.findings.filter((finding) => finding.ruleId === "invites")).toHaveLength(1);
+    });
+
     it("keeps the story screens when stories is listed as off", () => {
         const on = derive(fromPreset("tester"));
         const off = derive(withRulesOff("tester", "stories"));
@@ -319,7 +362,10 @@ describe("sources", () => {
             const product = fromPreset(id);
             const { screens } = derive(product);
             const derived = screens.filter(
-                (screen) => screen.ruleId !== "defaults" && screen.ruleId !== "manual",
+                (screen) =>
+                    screen.ruleId !== "defaults" &&
+                    screen.ruleId !== "invites" &&
+                    screen.ruleId !== "manual",
             );
 
             expect(derived.length).toBeGreaterThan(0);

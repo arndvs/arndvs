@@ -106,6 +106,9 @@ export type Relationship = {
 
 export type ScreenType = "landing" | "auth" | "view" | "create" | "edit" | "list" | "manual";
 
+/** A link a screen offers, and the screen it should lead to. */
+export type Invite = { label: string; target: string };
+
 export type Screen = {
     id: string;
     name: string;
@@ -116,6 +119,8 @@ export type Screen = {
     needsEmptyState: boolean;
     /** The story sentences this screen came from. Empty for the screens every product needs. */
     sources: ScreenSource[];
+    /** The links this screen offers. A link whose target is missing is a screen the product needs. */
+    invites?: Invite[];
     /** Set when the visitor judged this screen a misfire or a feature of another screen. */
     judgment?: Judgment;
 };
@@ -127,6 +132,7 @@ export type RuleId =
     | "defaults"
     | "crud"
     | "walk"
+    | "invites"
     | "cardinality"
     | "trace";
 
@@ -501,6 +507,7 @@ export const derive = (product: Product): Derived => {
         entity: string | null,
         ruleId: Screen["ruleId"],
         sources: ScreenSource[] = [],
+        invites: Invite[] = [],
     ): boolean => {
         if (screens.has(id)) return false;
         screens.set(id, {
@@ -512,6 +519,7 @@ export const derive = (product: Product): Derived => {
             release: own(choices.releases, id) ?? "mvp",
             needsEmptyState: type === "list",
             sources,
+            invites,
         });
 
         return true;
