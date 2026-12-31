@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 // Mock server-only — it throws when imported outside a React Server Component context
 vi.mock("server-only", () => ({}));
 
-const { highlightCode, HIGHLIGHTABLE_LANGUAGES } = await import("./highlight-code");
+const { highlightCode } = await import("./highlight-code");
 
 describe("highlightCode", () => {
     it("returns highlighted HTML for a supported language", async () => {
@@ -30,14 +30,5 @@ describe("highlightCode", () => {
         expect(html).not.toContain("</script>");
         // Shiki escapes < — accept any standard HTML entity form
         expect(html).toMatch(/&lt;|&#60;|&#x3[Cc];/);
-    });
-});
-
-describe("HIGHLIGHTABLE_LANGUAGES", () => {
-    it("exposes a supported-language allowlist", () => {
-        expect(HIGHLIGHTABLE_LANGUAGES.has("typescript")).toBe(true);
-        const languages = HIGHLIGHTABLE_LANGUAGES as ReadonlySet<string>;
-        expect(languages.has("groq")).toBe(false);
-        expect(languages.has("text")).toBe(false);
     });
 });

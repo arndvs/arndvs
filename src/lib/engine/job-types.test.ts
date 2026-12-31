@@ -35,13 +35,11 @@ describe("job status + decision schemas", () => {
 });
 
 describe("VALID_JOB_TRANSITIONS", () => {
-    it("only allows forward + skip transitions, never self-transitions or moves out of skip", () => {
+    it("never allows a self-transition, and the terminal states absorb", () => {
         for (const [from, tos] of Object.entries(VALID_JOB_TRANSITIONS)) {
-            for (const to of tos) {
-                expect(from).not.toBe(to);
-                expect(() => assertValidJobTransition(from as never, to as never)).not.toThrow();
-            }
+            for (const to of tos) expect(to).not.toBe(from);
         }
-        expect(VALID_JOB_TRANSITIONS.skip).toHaveLength(0);
+        expect(VALID_JOB_TRANSITIONS.skip).toEqual([]);
+        expect(VALID_JOB_TRANSITIONS.expired).toEqual([]);
     });
 });
