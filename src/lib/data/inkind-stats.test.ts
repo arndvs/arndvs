@@ -44,6 +44,6 @@ describe("the surfaces that show the numbers", () => {
         const source = readFileSync(join(SRC, file), "utf8");
         expect(source).toContain("INKIND_STATS");
         // The old counts, and the "11/11" form that overstated the SQL run.
-        expect(source).not.toMatch(/\b184\b|\b146\b|11\/11/);
+        expect(source).not.toMatch(/\b184\b|\b146\b|\b165\b|11\/11/);
     });
 });

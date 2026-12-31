@@ -11,7 +11,7 @@
  */
 export const INKIND_STATS = {
     /** `python -m pytest liquid/tests -q` */
-    liquidTests: 165,
+    liquidTests: 192,
     /** `python -m pytest braze -q` */
     brazeTests: 11,
     /** `bin/ci` in `rails/` */
