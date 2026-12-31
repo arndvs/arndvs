@@ -185,10 +185,10 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
             'The nearby-restaurants lookup is optional, so it\'s built to fail quietly. If the call fails or returns nothing, the email falls back to a "Find a spot near you" button instead of breaking.',
         ),
         p(
-            "The Liquid has 165 tests that run in CI. They render every block and message against fixture users: a saved restaurant, a saved ID missing from the Catalog, nothing saved, the recommendations call down, a $12.50 reward, long restaurant names that have to fit a push. One parity test makes sure the email and the push always make the same offer, because it's easy for a person or an agent to update one and forget the other. Another fails if any email loads an image from outside the repo.",
+            "The Liquid has 192 tests that run in CI. They render every block and message against fixture users: a saved restaurant, a saved ID missing from the Catalog, nothing saved, the recommendations call down, a $12.50 reward, long restaurant names that have to fit a push. One parity test makes sure the email and the push always make the same offer, because it's easy for a person or an agent to update one and forget the other. Another fails if any email loads an image from outside the repo.",
         ),
         todoClip(
-            "the 165 Liquid tests running and passing in the terminal",
+            "the Liquid tests running and passing in the terminal",
             "10 to 15 seconds, muted. The green summary line is the point.",
         ),
 
@@ -312,7 +312,7 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
         li("number", "**The agent drafts** on a branch and opens a pull request."),
         li(
             "number",
-            "**CI decides.** The 165 Liquid tests and the 190 Rails tests run on every pull request. If one fails, the PR doesn't merge, no matter how good the diff looks. The 13 SQL checks need a Snowflake account, so I run those by hand in a worksheet.",
+            "**CI decides.** The 192 Liquid tests, the 190 Rails tests and the 11 Braze Canvas tests run on every pull request. If one fails, the PR doesn't merge, no matter how good the diff looks. The 13 SQL checks need a Snowflake account, so I run those by hand in a worksheet.",
         ),
         li(
             "number",
@@ -339,7 +339,7 @@ function buildBody(img: { journey: ImageRef; twoPaths: ImageRef }) {
             "After the first version shipped, I ran a simple check against the design: everything a user can create, they should also be able to change or remove. Saved restaurants failed it. A user could save a place and never drop it, and the Braze profile had the same problem: `saved_restaurants` could only grow, so a message could keep naming a restaurant the user had given up on.",
         ),
         p(
-            "The fix went in one slice at a time, each starting with a failing test: the model writes a `restaurant_unsaved` event, the payload carries the remaining list, the delivery can be resent, and the console gets a Remove button. Nine new Rails tests and four new Liquid cases, which is where the 190 and 165 come from.",
+            "The fix went in one slice at a time, each starting with a failing test: the model writes a `restaurant_unsaved` event, the payload carries the remaining list, the delivery can be resent, and the console gets a Remove button. Nine new Rails tests and four new Liquid cases.",
         ),
         p("The tests and a walk through the flow found two problems the design hadn't covered:"),
         li(

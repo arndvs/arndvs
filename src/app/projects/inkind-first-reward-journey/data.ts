@@ -113,7 +113,7 @@ export const pageData: PageData<DiagramKey> = {
                 "The abort sits in the message, not in a Content Block, so anyone reading the message sees the stop.",
                 "If the saved restaurant is found in the Catalog, the message features it. If not, it falls back to a generic hero and a Connected Content call for places nearby. That call is not retried, because with a retry Braze aborts the message after repeated failures instead of falling back.",
                 `The push and the email use the same logic blocks, and a parity test checks that both make the same offer. The repo has ${INKIND_STATS.liquidTests} Liquid tests covering blocks, messages, parity, nesting, and golden cards.`,
-                "I loaded the blocks into a Braze trial by hand and previewed them against test users: the $25 user, a $12.50 user, and a zero-reward user that aborts with its reason. Preview only, nothing was sent. The trial expired on 2026-12-20, so that preview is history rather than something you can rerun.",
+                "I loaded the blocks into a Braze trial by hand and previewed them against test users: the $25 user, a $12.50 user, and a zero-reward user that aborts with its reason. Preview only, nothing was sent. The trial workspace I used expired on 2026-12-20. The trial build and its tests stay in the repo, so a new trial workspace can rerun the preview.",
             ],
             embed: {
                 src: "/visuals/inkind-message-logic/index.html?embed=1",
@@ -198,7 +198,7 @@ export const pageData: PageData<DiagramKey> = {
     learnings: [
         {
             title: "What the Braze trial taught me",
-            body: `The trial pushed back in useful places: importing array attributes by CSV, Connected Content being blocked, and a cap of 8 Content Blocks against the ${INKIND_STATS.contentBlocks} in the repo. Each limit changed how I tested, and each is written down in the repo. The trial expired on 2026-12-20, so the previews are history now.`,
+            body: `The trial pushed back in useful places: importing array attributes by CSV, Connected Content being blocked, and a cap of 8 Content Blocks against the ${INKIND_STATS.contentBlocks} in the repo. Each limit changed how I tested, and each is written down in the repo. The trial workspace expired on 2026-12-20; the trial build and its tests stay in the repo.`,
         },
         {
             title: "A holdout you can widen safely",
