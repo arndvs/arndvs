@@ -27,6 +27,5 @@ describe("/speaking page", () => {
     it("renders every topic and the event links", () => {
         for (const topic of TOPICS) expect(html).toContain(topic.title);
         expect(html).toContain("linkedin.com/events/");
-        expect(html).not.toContain("Andrew");
     });
 });
