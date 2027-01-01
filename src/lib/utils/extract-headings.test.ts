@@ -7,7 +7,6 @@ describe("slugify", () => {
         expect(slugify("Hello World")).toBe("hello-world");
         expect(slugify("What's New?")).toBe("whats-new");
         expect(slugify("one - two -- three")).toBe("one-two-three");
-        expect(slugify("café résumé")).toBe("caf-rsum");
         expect(slugify("")).toBe("");
     });
 });

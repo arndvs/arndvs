@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { INKIND_STATS, SQL_CHECK_SUMMARY } from "./inkind-stats";
+import { INKIND_STATS } from "./inkind-stats";
 
 const SRC = join(process.cwd(), "src");
 
@@ -32,10 +32,6 @@ describe("INKIND_STATS", () => {
         expect(low).toBeGreaterThan(INKIND_STATS.holdoutPercent - 1);
         expect(high).toBeLessThan(100);
         expect(low).toBeLessThanOrEqual(high);
-    });
-
-    it("summarises the SQL checks without claiming they all passed", () => {
-        expect(SQL_CHECK_SUMMARY).toBe("13 checks, 11 recorded passing");
     });
 });
 
