@@ -27,15 +27,17 @@ The one that gets lost is the side project. Nothing is wrong with it. It's just 
 
 AI agents made it easy to start work in several repos at once. Keeping all of it moving is the hard part.
 
-So I built a plugin that puts every GitHub Copilot chat on a small deck on my desk. At a glance, I can see:
+So I built a plugin that puts every GitHub Copilot chat on a small deck on my desk. One look answers three questions:
 
-- what's moving, and what's waiting for me
-- where I left off, even in a project I haven't touched for days
-- which issues are ready to start next
+- Where are we at? What's moving, what's waiting for me, and for how long.
+- What happened? It finished, it asked me something, or it failed and why.
+- What can I do? Answer it, try again, hand it to a fresh chat, or start the next issue.
 
-I can answer a question from the deck and stay in the project I'm in. When a chat gets too long, a saved prompt has Copilot write a handover, so a fresh one can carry on.
+And I can do it from the deck, without dropping the project I'm in.
 
 It doesn't make any single chat faster. It's there to cut the time a project spends waiting for me to come back to it.
+
+Next, I want it to suggest the next step for each project. It would offer, and I'd decide.
 
 It's open source, for the VSD N4 Pro on Windows. Links in the comments.
 

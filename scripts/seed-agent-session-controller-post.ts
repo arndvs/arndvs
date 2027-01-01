@@ -20,7 +20,7 @@ const ANSWER_GIF = "https://arndvs.com/projects/agent-session-controller/answer.
 
 // ── Body ──
 
-function buildBody(img: { left: ImageRef }) {
+function buildBody(img: { left: ImageRef; plan: ImageRef }) {
     return [
         p("I have six monitors, and I still lose track of my own work."),
         p(
@@ -30,7 +30,7 @@ function buildBody(img: { left: ImageRef }) {
             "The one that gets lost is the nice-to-have: the side project that isn't the main thing that week. Nothing is wrong with it. It's just waiting for the next thing from me, and it can sit like that for days.",
         ),
         p(
-            `So I built [Agent Session Controller](${REPO}), a plugin that puts every GitHub Copilot chat on a small deck on my desk. It's there to keep several projects moving at once, without my having to hold them all in my head.`,
+            `So I built [Agent Session Controller](${REPO}), a plugin that puts every GitHub Copilot chat on a small deck on my desk. One look answers three questions: where are we at, what happened, and what can I do?`,
         ),
         h2("The waiting moved to me"),
         p(
@@ -44,50 +44,59 @@ function buildBody(img: { left: ImageRef }) {
         p(
             "The deck doesn't make any single chat faster. It's there to cut the time a project spends waiting for me to come back to it.",
         ),
-        h2("See every project at a glance"),
+        h2("Where are we at?"),
         p(
             "Each chat gets a key with its name, its repo, what it's doing and how long it's been that way. The ones that need me come first. The knobs light up too, so I can tell from across the room whether anything is waiting.",
         ),
         image(
             img.left,
-            "The deck with four chats from different repos. Two are working, one is idle, and the key for a side project called Add a dark theme says Your turn, 3d. The strip shows its question, Want me to open the pull request, and the keys below show 4 issues and 2 PRs.",
+            "The deck with four chats from different repos. Two are working, one is idle, and the key for a side project called Add a dark theme says Your turn, 3d. The strip shows its question, Want me to open the pull request, and the keys below show 4 issues, 3 of them ready, and 2 pull requests.",
             "A side project that has been waiting for three days. Drawn by the plugin's own code, with made-up chats.",
         ),
         p(
-            "I don't have to go through the windows on six screens to find out where everything stands.",
+            "A thin bar on each key shows how full the chat is. It turns orange when it's time to wrap up, and red when it's time to start fresh. When I choose a chat, I also see its repo's open issues and pull requests, so I know where the whole project is at and not only the chat.",
         ),
-        h2("Pick up where I left off"),
+        h2("What happened?"),
         p(
             "Coming back to a project starts with working out where it was: what I'd asked for, whether it finished, and whether it asked me anything.",
         ),
         p(
-            "The deck keeps that for me. While a project's window is open, its last chat keeps a key for up to 30 days, with how long it's been waiting. If the chat ended with a question, the key says **Your turn**, and the question is there to read. One press brings that window to the front.",
+            "The deck keeps that for me. While a project's window is open, its last chat keeps a key for up to 30 days. If the chat ended with a question, the key says **Your turn**, and the question is there to read. If it failed, the key flashes and says why. I can read its last reply without opening anything.",
         ),
+        h2("What can I do?"),
         p(
-            "The same goes for a chat that has run its course. A saved prompt asks Copilot to write down what was done, what was decided and what's left, so a fresh chat can carry on from there.",
-        ),
-        h2("Know what's next"),
-        p(
-            "When I choose a chat, the deck also shows its repo's open issues and pull requests, and how many of those issues are ready to start because no other open issue is blocking them. That keeps my eyes on where each repo is at, and not only on the chat.",
-        ),
-        p(
-            "It's what gets a side project going again. If its chat is finished, I can see there's an issue ready and hand it to Copilot with a saved prompt.",
-        ),
-        h2("Stay in the work I'm doing"),
-        p(
-            "Helping one project shouldn't mean dropping another. When Copilot asks a question with choices, they appear on the deck, each above a knob. I can answer there and stay in the project I'm in.",
+            "Seeing that a project is stuck only helps if I can do something about it from where I am. When Copilot asks a question with choices, they appear on the deck, each above a knob. I can answer there and stay in the project I'm in.",
         ),
         embed(
             ANSWER_GIF,
             "Animation: Copilot asks a question, a knob picks the answer, and Send confirms it",
             "Answering a question from the deck.",
         ),
+        p("Other actions are as close:"),
+        li(
+            "**Keep it going:** tell a chat to carry on, try again after an error, or ask for a review or a test run.",
+        ),
+        li(
+            "**Hand it over:** have Copilot write down what was done, what was decided and what's left, so a fresh chat can carry on.",
+        ),
+        li(
+            "**Start the next thing:** go through the issues that nothing is blocking, by name, and open one.",
+        ),
         p(
             "Anything that matters takes more than one step. An answer gets a check page before it's sent, a prompt shows in full first, and a command can't be approved with a stray press.",
         ),
+        h2("Where it's going"),
+        p(
+            `Today the deck shows me where things stand and leaves the next move to me. Next, I want it to suggest one. For each project it would work out the next step: commit, open a pull request, fix the checks, merge, or start the next issue. The screen would follow the situation, with what happened on one side and the actions that fit under my fingers. It would offer, and I'd decide. [The plan is public](${REPO}/issues/50).`,
+        ),
+        image(
+            img.plan,
+            "Mock-up of the screen in six situations. When a chat needs you, each knob is an action, such as Yes, Try again or Allow once. Otherwise the left half shows the stage, Plan, Build, Review or Ship, and what happened, and the right half offers what to do next.",
+            "A mock-up of the plan. None of this is built yet.",
+        ),
         h2("What I got wrong first"),
         p(
-            "An early version tidied away any chat that had gone quiet. The deck looked neat, and the forgotten side projects I'd built it for were gone from it.",
+            "An early version tidied away any chat that had gone quiet. The deck looked neat, and the forgotten side projects I'd built it for were gone from it. It also gave a quarter of its screen to my PC's volume, which says nothing about a project.",
         ),
         p("The most useful thing it can show me is whatever I'm about to forget."),
         h2("Try it"),
@@ -98,7 +107,7 @@ function buildBody(img: { left: ImageRef }) {
             `It's an early version, built for my own desk, and I'm [still testing parts of it](${REPO}/issues/20) on the real deck.`,
         ),
         p(
-            "Claude wrote most of the code, and I directed and tested it. It builds on [Session Deck](https://github.com/ravipiplani/session-deck) by Ravi Piplani, [AgentDeck](https://github.com/puritysb/AgentDeck) and [opendeck-akp05](https://github.com/ambiso/opendeck-akp05). The idea came from a post by someone who'd put their Claude sessions on an old Stream Deck. It's MIT licensed, and it isn't made or endorsed by GitHub, Microsoft, VSD or OpenDeck.",
+            "Claude wrote most of the code, and I directed and tested it. It builds on [Session Deck](https://github.com/ravipiplani/session-deck) by Ravi Piplani and [opendeck-akp05](https://github.com/ambiso/opendeck-akp05). The idea came from a post by someone who'd put their Claude sessions on an old Stream Deck, and [AgentDeck](https://github.com/puritysb/AgentDeck) gave me more. It's MIT licensed, and it isn't made or endorsed by GitHub, Microsoft, VSD or OpenDeck.",
         ),
     ];
 }
@@ -177,6 +186,7 @@ async function main() {
     console.log("Uploading images...");
     const hero = await uploadImage("hero.png");
     const left = await uploadImage("left.png");
+    const plan = await uploadImage("plan.png");
 
     const post = {
         _type: "post",
@@ -186,8 +196,8 @@ async function main() {
         author: "Aaron Davis",
         publishedAt: new Date().toISOString(),
         excerpt:
-            "AI agents made it easy to work on several repos at once. Keeping them all moving is the hard part. So I put every Copilot chat on a deck of keys on my desk.",
-        tldr: "Running several AI chats across several repos only helps if none of them sits waiting. Agent Session Controller is an open-source plugin that puts every Copilot chat in VS Code on a VSD N4 Pro deck, so I can see what needs me, pick up where I left off, and know what's next.",
+            "AI agents made it easy to work on several repos at once. Keeping them all moving is the hard part. So I built a deck that answers three questions at a glance: where are we at, what happened, and what can I do?",
+        tldr: "Running several AI chats across several repos only helps if none of them sits waiting. Agent Session Controller is an open-source plugin that puts every Copilot chat in VS Code on a VSD N4 Pro deck. One look shows where each project is at, what happened, and what I can do about it.",
         categories: ["Open Source", "GitHub Copilot", "VS Code", "AI", "Developer Experience"],
         mainImage: {
             _type: "image",
@@ -198,10 +208,10 @@ async function main() {
             _type: "seo",
             metaTitle: "Agent Session Controller: Copilot Chats on a Deck",
             metaDescription:
-                "Working in several repos at once only helps if none of them sits waiting. This open-source plugin shows which Copilot chats need you, and what's next.",
+                "Working in several repos at once only helps if none of them sits waiting. See where each Copilot chat is at, what happened and what to do next.",
             focusKeyword: "github copilot stream deck",
         },
-        body: buildBody({ left }),
+        body: buildBody({ left, plan }),
     };
 
     const result = await client.createOrReplace(post);

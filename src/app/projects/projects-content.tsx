@@ -65,7 +65,7 @@ const projects = [
         year: "2026–2027",
         role: "Solo: design, testing on the deck, direction of the coding agents",
         description:
-            "Side projects get forgotten while their AI chat waits for one answer or sits on an error. This open-source plugin puts every GitHub Copilot chat in VS Code on a desk controller: what it's doing, what it asked, whether it failed, how long it's been waiting, and the repo's open issues and pull requests.",
+            "AI agents make it easy to start work in several repos, and hard to keep it all moving. This open-source plugin puts every GitHub Copilot chat in VS Code on a desk controller. One look shows where each project is at, what happened, and what to do about it.",
         tags: [
             "TypeScript",
             "Node.js",
@@ -75,7 +75,7 @@ const projects = [
             "OpenDeck",
         ],
         stats: [
-            { value: "118", label: "Automated Tests" },
+            { value: "100+", label: "Automated Tests" },
             { value: "30 days", label: "Remembers a Chat" },
             { value: "100%", label: "Open Source" },
         ],
