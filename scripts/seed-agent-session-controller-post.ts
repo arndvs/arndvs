@@ -1,5 +1,5 @@
 /**
- * Seed script: creates "I Kept Losing Track of My Copilot Chats, So I Put Them on a Deck" as a DRAFT post in Sanity.
+ * Seed script: creates "I Built a Deck to Keep My AI Agents Moving" as a DRAFT post in Sanity.
  * Run: pnpm exec tsx scripts/seed-agent-session-controller-post.ts
  *
  * The document id starts with "drafts.", so nothing goes live until it's published in the Studio.
@@ -22,31 +22,35 @@ const ANSWER_GIF = "https://arndvs.com/projects/agent-session-controller/answer.
 
 function buildBody(img: { left: ImageRef; plan: ImageRef }) {
     return [
-        p("I have six monitors, and I still lose track of my own work."),
         p(
-            "I may have three or four VS Code workspaces open, each with AI chats at a different stage. I walk away from the computer with a few things running. When I come back, I pick up the main project and forget that the others were running at all.",
+            "Building software with AI agents is a different way of working. I can have several repos moving at once, with an agent building in each. My part shifts from writing every line to keeping the work going: answering questions, approving, reviewing, and deciding what comes next.",
         ),
         p(
-            "The one that gets lost is the nice-to-have: the side project that isn't the main thing that week. Nothing is wrong with it. It's just waiting for the next thing from me, and it can sit like that for days.",
+            "That puts me in the loop. An agent works until it needs a person, and then it waits. How fast a project moves depends less on how quickly the agent writes, and more on how soon I notice and what I do about it.",
         ),
         p(
-            `So I built [Agent Session Controller](${REPO}), a plugin that puts every GitHub Copilot chat on a small deck on my desk. One look answers three questions: where are we at, what happened, and what can I do?`,
+            "The same shift shows up at a larger scale. In [Bain's 2026 survey](https://www.bain.com/insights/the-missing-architecture-for-agentic-software-development-technology-report-2026/), 293 senior technology leaders reported their developers finishing about 21% more tasks, while review time rose about 91%.",
         ),
-        h2("The waiting moved to me"),
         p(
-            "With AI agents, I can have work going in several repos at the same time. Starting another piece of work is easy. Keeping all of it moving is the hard part, because sooner or later every chat needs me: to answer a question, approve a command, look at an error, or say what to do next.",
+            "Most of our tools come from before that shift. An editor window is built around one project at a time. With three or four workspaces open across six monitors, I wanted something built for the loop.",
         ),
-        p("If I don't notice, the project stops there. It can happen at any point in the cycle:"),
-        li("**Planning:** the next issue is ready, and nobody has started it."),
-        li("**Building:** a chat has stopped on a question, a command or an error."),
-        li("**Reviewing:** a pull request is open, and I've moved on to something else."),
-        li("**Handing over:** a long chat needs a fresh one, and what it knew could get lost."),
         p(
-            "The deck doesn't make any single chat faster. It's there to cut the time a project spends waiting for me to come back to it.",
+            `So I made [Agent Session Controller](${REPO}), a plugin that puts every GitHub Copilot session on a small deck on my desk. One look answers three questions: where are we at, what happened, and what can I do?`,
+        ),
+        h2("Where the loop needs me"),
+        p(
+            "An agent can stop at any stage of the work, and each one needs something different from me:",
+        ),
+        li("**Plan:** choose which ready issue to start."),
+        li("**Build:** answer a question, approve a command, or get past an error."),
+        li("**Review:** check what changed, and get the pull request through."),
+        li("**Hand over:** move a long session into a fresh one without losing what it knew."),
+        p(
+            "The deck doesn't make any single agent faster. It's there to shorten the time between an agent stopping and me getting it going again.",
         ),
         h2("Where are we at?"),
         p(
-            "Each chat gets a key with its name, its repo, what it's doing and how long it's been that way. The ones that need me come first. The knobs light up too, so I can tell from across the room whether anything is waiting.",
+            "Each session gets a key with its name, its repo, what it's doing and how long it's been that way. The ones that need me come first. The knobs light up too, so I can tell from across the room whether an agent is waiting.",
         ),
         image(
             img.left,
@@ -54,30 +58,30 @@ function buildBody(img: { left: ImageRef; plan: ImageRef }) {
             "A side project that has been waiting for three days. Drawn by the plugin's own code, with made-up chats.",
         ),
         p(
-            "A thin bar on each key shows how full the chat is. It turns orange when it's time to wrap up, and red when it's time to start fresh. When I choose a chat, I also see its repo's open issues and pull requests, so I know where the whole project is at and not only the chat.",
+            "A thin bar on each key shows how full the agent's context is. It turns orange when it's time to wrap up, and red when it's time to start fresh. When I choose a session, I also see its repo's open issues and pull requests, so I know where the whole project is at.",
         ),
         h2("What happened?"),
         p(
-            "Coming back to a project starts with working out where it was: what I'd asked for, whether it finished, and whether it asked me anything.",
+            "Moving between agents means picking up each one where it stopped: what I'd asked for, whether it finished, and whether it asked me anything.",
         ),
         p(
-            "The deck keeps that for me. While a project's window is open, its last chat keeps a key for up to 30 days. If the chat ended with a question, the key says **Your turn**, and the question is there to read. If it failed, the key flashes and says why. I can read its last reply without opening anything.",
+            "The deck keeps that for me. While a project's window is open, its last session keeps a key for up to 30 days, so a side project stays in the loop too. If the session ended with a question, the key says **Your turn**, and the question is there to read. If it failed, the key flashes and says why. I can read its last reply without opening anything.",
         ),
         h2("What can I do?"),
         p(
-            "Seeing that a project is stuck only helps if I can do something about it from where I am. When Copilot asks a question with choices, they appear on the deck, each above a knob. I can answer there and stay in the project I'm in.",
+            "Staying in the loop on several projects only works if helping one doesn't pull me out of another. When Copilot asks a question with choices, they appear on the deck, each above a knob. I can answer there and stay in the project I'm in.",
         ),
         embed(
             ANSWER_GIF,
             "Animation: Copilot asks a question, a knob picks the answer, and Send confirms it",
             "Answering a question from the deck.",
         ),
-        p("Other actions are as close:"),
+        p("The other ways to keep a session progressing are as close:"),
         li(
-            "**Keep it going:** tell a chat to carry on, try again after an error, or ask for a review or a test run.",
+            "**Keep it going:** tell it to carry on, try again after an error, or ask for a review or a test run.",
         ),
         li(
-            "**Hand it over:** have Copilot write down what was done, what was decided and what's left, so a fresh chat can carry on.",
+            "**Hand it over:** have Copilot write down what was done, what was decided and what's left, so a fresh session can carry on.",
         ),
         li(
             "**Start the next thing:** go through the issues that nothing is blocking, by name, and open one.",
@@ -87,18 +91,20 @@ function buildBody(img: { left: ImageRef; plan: ImageRef }) {
         ),
         h2("Where it's going"),
         p(
-            `Today the deck shows me where things stand and leaves the next move to me. Next, I want it to suggest one. For each project it would work out the next step: commit, open a pull request, fix the checks, merge, or start the next issue. The screen would follow the situation, with what happened on one side and the actions that fit under my fingers. It would offer, and I'd decide. [The plan is public](${REPO}/issues/50).`,
+            `Today the deck shows me where things stand and leaves the next move to me. I want it to lead. For each project it would work out the next step in the cycle: commit, open a pull request, fix the checks, merge, or start the next issue. The screen would follow the situation, with what happened on one side and the actions that fit under my fingers. The agents do more of the work, and the decisions stay with me. [The plan is public](${REPO}/issues/50).`,
         ),
         image(
             img.plan,
             "Mock-up of the screen in six situations. When a chat needs you, each knob is an action, such as Yes, Try again or Allow once. Otherwise the left half shows the stage, Plan, Build, Review or Ship, and what happened, and the right half offers what to do next.",
             "A mock-up of the plan. None of this is built yet.",
         ),
-        h2("What I got wrong first"),
+        h2("What building it taught me"),
         p(
-            "An early version tidied away any chat that had gone quiet. The deck looked neat, and the forgotten side projects I'd built it for were gone from it. It also gave a quarter of its screen to my PC's volume, which says nothing about a project.",
+            "An early version tidied away any session that had gone quiet. That hid the very ones it was built for, because an agent that has stopped makes no noise.",
         ),
-        p("The most useful thing it can show me is whatever I'm about to forget."),
+        p(
+            "So the deck now puts the quiet ones in front of me. An agent that's working can be left alone. The one that has stopped is where I can make a difference.",
+        ),
         h2("Try it"),
         p(
             `It's open source and free. You need a VSD N4 Pro, Windows, VS Code with Copilot chats, and [OpenDeck](https://github.com/nekename/OpenDeck). The [README](${REPO}#install) has the steps, and a demo mode lets you look around with made-up chats first.`,
@@ -191,13 +197,13 @@ async function main() {
     const post = {
         _type: "post",
         _id: "drafts.post-agent-session-controller",
-        title: "I Kept Losing Track of My Copilot Chats, So I Put Them on a Deck",
+        title: "I Built a Deck to Keep My AI Agents Moving",
         slug: { _type: "slug", current: "agent-session-controller" },
         author: "Aaron Davis",
         publishedAt: new Date().toISOString(),
         excerpt:
-            "AI agents made it easy to work on several repos at once. Keeping them all moving is the hard part. So I built a deck that answers three questions at a glance: where are we at, what happened, and what can I do?",
-        tldr: "Running several AI chats across several repos only helps if none of them sits waiting. Agent Session Controller is an open-source plugin that puts every Copilot chat in VS Code on a VSD N4 Pro deck. One look shows where each project is at, what happened, and what I can do about it.",
+            "With several agents building at once, a project moves as fast as the person in the loop. I built a deck that shows where each one is at, what happened, and what I can do next.",
+        tldr: "Agents can build in several repos at once, and each one waits when it needs a person. Agent Session Controller is an open-source plugin that puts every GitHub Copilot session in VS Code on a desk controller, so I can stay in the loop and keep them all progressing.",
         categories: ["Open Source", "GitHub Copilot", "VS Code", "AI", "Developer Experience"],
         mainImage: {
             _type: "image",
@@ -206,9 +212,9 @@ async function main() {
         },
         seo: {
             _type: "seo",
-            metaTitle: "Agent Session Controller: Copilot Chats on a Deck",
+            metaTitle: "Agent Session Controller: Keep AI Agents Moving",
             metaDescription:
-                "Working in several repos at once only helps if none of them sits waiting. See where each Copilot chat is at, what happened and what to do next.",
+                "Running several AI agents at once? See where each Copilot session is at, what happened and what to do next, from one deck on your desk.",
             focusKeyword: "github copilot stream deck",
         },
         body: buildBody({ left, plan }),

@@ -65,7 +65,7 @@ const projects = [
         year: "2026–2027",
         role: "Solo: design, testing on the deck, direction of the coding agents",
         description:
-            "AI agents make it easy to start work in several repos, and hard to keep it all moving. This open-source plugin puts every GitHub Copilot chat in VS Code on a desk controller. One look shows where each project is at, what happened, and what to do about it.",
+            "With agents building in several repos at once, a project moves as fast as the person in the loop. This open-source plugin puts every GitHub Copilot session in VS Code on a desk controller. One look shows where each project is at, what happened, and what to do next.",
         tags: [
             "TypeScript",
             "Node.js",

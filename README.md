@@ -53,7 +53,7 @@ Braze: certified, with this public work sample; not yet run in a production role
 
 ### Agent Session Controller · open source
 
-I run several VS Code workspaces at once, and the side project is the one that gets forgotten, sometimes for days, while its AI chat waits for one answer or sits on an error. This plugin puts every GitHub Copilot chat on a desk controller so that doesn't happen.
+With agents building in several repos at once, a project moves as fast as the person in the loop. This plugin puts every GitHub Copilot session on a desk controller, so I can keep them all progressing.
 
 <a href="https://github.com/arndvs/agent-session-controller"><img src="public/projects/agent-session-controller/left.png" width="520" alt="A deck with four chats from different repos. Two are working, one is idle, and the key for a side project says Your turn, 3d. The screen shows the question it asked, and the keys below show that repo's open issues and pull requests."></a>
 
