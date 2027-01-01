@@ -59,6 +59,32 @@ const projects = [
         thumbnail: "/projects/ctrlshft/ctrl-shft.jpg",
     },
     {
+        id: "agent-session-controller",
+        title: "Agent Session Controller",
+        category: "AI Developer Tools / Open Source",
+        year: "2026–2027",
+        role: "Solo: design, testing on the deck, direction of the coding agents",
+        description:
+            "Side projects get forgotten while their AI chat waits for one answer or sits on an error. This open-source plugin puts every GitHub Copilot chat in VS Code on a desk controller: what it's doing, what it asked, whether it failed, how long it's been waiting, and the repo's open issues and pull requests.",
+        tags: [
+            "TypeScript",
+            "Node.js",
+            "Agent Host Protocol",
+            "VS Code",
+            "GitHub Copilot",
+            "OpenDeck",
+        ],
+        stats: [
+            { value: "118", label: "Automated Tests" },
+            { value: "30 days", label: "Remembers a Chat" },
+            { value: "100%", label: "Open Source" },
+        ],
+        // The write-up is the blog post. There is no separate case study page, so it is not in PROJECTS.
+        href: "/blog/agent-session-controller",
+        link: "https://github.com/arndvs/agent-session-controller",
+        thumbnail: "/projects/agent-session-controller/card.jpg",
+    },
+    {
         id: "ripemetrics",
         title: "RipeMetrics",
         category: "AI / SaaS",

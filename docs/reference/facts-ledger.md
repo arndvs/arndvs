@@ -4,7 +4,7 @@ One place for every public claim about Aaron Davis that appears on more than one
 
 Status values: **Confirmed** (Aaron confirmed it), **Counted** (counted from a repo on the date shown), **Resume** (taken from the current master resume, not independently counted), **Open** (surfaces disagree and nothing settles it yet).
 
-Last reviewed: 2026-11-14.
+Last reviewed: 2026-11-14. Agent Session Controller added 2027-01-01.
 
 ## Identity
 
@@ -98,3 +98,15 @@ Left off the site: seven 2022 React, Redux, and Next.js intro courses.
 | Braze tests  | 11                                         | Counted   | `docs/verification.md` in the repo, 2026-12-30.                                                                              |
 | SQL checks   | 13 checks, 11 recorded passing             | Counted   | `sql/03_checks.sql` vs `sql/results/03_checks_2026-11-01.csv`. The two `experiment_bucket` checks were added after that run. |
 | Disclaimer   | Fictional data, not affiliated with inKind | Confirmed | Goes wherever the work is named.                                                                                             |
+
+## Agent Session Controller
+
+| Fact            | Value                                                                                    | Status    | Notes                                                                                                         |
+| --------------- | ---------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------- |
+| Automated tests | 118                                                                                      | Counted   | GitHub's Windows run for version 0.8.0, 2027-01-01. They use a fake VS Code and a fake deck.                  |
+| Authorship      | Claude wrote 44 of the first 51 commits                                                  | Counted   | Merges not counted, 2027-01-01. Say "most of the code was written by Claude", never that it was hand-written. |
+| Started         | 2026-12-31, and showing real chats the same day                                          | Counted   | First commit 07:04 Pacific.                                                                                   |
+| Problem         | Six monitors, three or four VS Code workspaces at once, side projects forgotten for days | Confirmed | Aaron's words, 2027-01-01.                                                                                    |
+| Hardware        | VSD N4 Pro, on Windows, through OpenDeck                                                 | Confirmed | Not an Elgato Stream Deck. Don't call it one.                                                                 |
+| Credits         | Session Deck (Ravi Piplani), AgentDeck, opendeck-akp05                                   | Confirmed | Goes wherever the work is described in full.                                                                  |
+| Disclaimer      | Not made or endorsed by GitHub, Microsoft, VSD or OpenDeck                               | Confirmed |                                                                                                               |

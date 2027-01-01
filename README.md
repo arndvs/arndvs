@@ -51,6 +51,19 @@ A Braze first-reward journey built end to end: a Snowflake data contract, Liquid
 
 Braze: certified, with this public work sample; not yet run in a production role. My production lifecycle work was on the engagement platform I built at RipeMetrics and on GoHighLevel for clients.
 
+### Agent Session Controller · open source
+
+I run several VS Code workspaces at once, and the side project is the one that gets forgotten, sometimes for days, while its AI chat waits for one answer or sits on an error. This plugin puts every GitHub Copilot chat on a desk controller so that doesn't happen.
+
+<a href="https://github.com/arndvs/agent-session-controller"><img src="public/projects/agent-session-controller/left.png" width="520" alt="A deck with four chats from different repos. Two are working, one is idle, and the key for a side project says Your turn, 3d. The screen shows the question it asked, and the keys below show that repo's open issues and pull requests."></a>
+
+- Shows what each chat is doing, what it asked, and how long it's been waiting. VS Code calls a chat finished even when its last line is a question, and this catches that.
+- Flashes when a chat has stopped and needs me: a question, a command to approve, or an error.
+- Shows the open issues and pull requests in the chosen chat's repo, and how many issues are ready to start, so the next step is in view too.
+- Connects to VS Code's Agent Host over its open protocol. Most of the code was written by Claude, with 118 tests, and I tested it on the real deck.
+
+[Repo](https://github.com/arndvs/agent-session-controller) · [Write-up](https://arndvs.com/blog/agent-session-controller)
+
 ---
 
 ## ctrl+shft: one system, four repos
