@@ -20,7 +20,7 @@ const ANSWER_GIF = "https://arndvs.com/projects/agent-session-controller/answer.
 
 // ── Body ──
 
-function buildBody(img: { left: ImageRef; plan: ImageRef }) {
+function buildBody(img: { left: ImageRef; ship: ImageRef }) {
     return [
         p(
             "Building software with AI agents is a different way of working. I can have several repos moving at once, with an agent building in each. My part shifts from writing every line to keeping the work going: answering questions, approving, reviewing, and deciding what comes next.",
@@ -43,8 +43,11 @@ function buildBody(img: { left: ImageRef; plan: ImageRef }) {
         ),
         li("**Plan:** choose which ready issue to start."),
         li("**Build:** answer a question, approve a command, or get past an error."),
-        li("**Review:** check what changed, and get the pull request through."),
-        li("**Hand over:** move a long session into a fresh one without losing what it knew."),
+        li("**Review:** check what changed, fix what failed, and answer the comments."),
+        li("**Ship:** merge it."),
+        p(
+            "In between, a long session fills up, and has to be handed to a fresh one without losing what it knew.",
+        ),
         p(
             "The deck doesn't make any single agent faster. It's there to shorten the time between an agent stopping and me getting it going again.",
         ),
@@ -54,18 +57,24 @@ function buildBody(img: { left: ImageRef; plan: ImageRef }) {
         ),
         image(
             img.left,
-            "The deck with four chats from different repos. Two are working, one is idle, and the key for a side project called Add a dark theme says Your turn, 3d. The strip shows its question, Want me to open the pull request, and the keys below show 4 issues, 3 of them ready, and 2 pull requests.",
+            "The deck with four chats from different repos. Two are working, one is idle, and the key for a side project called Add a dark theme says Your turn, 3d. The screen shows its question, Want me to open the pull request, with Read it all, Open chat, No and Yes above the knobs.",
             "A side project that has been waiting for three days. Drawn by the plugin's own code, with made-up chats.",
         ),
         p(
-            "A thin bar on each key shows how full the agent's context is. It turns orange when it's time to wrap up, and red when it's time to start fresh. When I choose a session, I also see its repo's open issues and pull requests, so I know where the whole project is at.",
+            "A thin bar on each key shows how full the agent's context is. It turns orange when it's time to wrap up, and red when it's time to start fresh.",
+        ),
+        p(
+            "An agent can finish while the work isn't. So a quiet session's key says what's left in its project: 6 files to commit, checks to fix, or a pull request that's ready to merge. When I choose one, the screen also shows the stage it's in, from plan to ship.",
         ),
         h2("What happened?"),
         p(
             "Moving between agents means picking up each one where it stopped: what I'd asked for, whether it finished, and whether it asked me anything.",
         ),
         p(
-            "The deck keeps that for me. While a project's window is open, its last session keeps a key for up to 30 days, so a side project stays in the loop too. If the session ended with a question, the key says **Your turn**, and the question is there to read. If it failed, the key flashes and says why. I can read its last reply without opening anything.",
+            "So the screen starts with a sentence from the agent's own last reply, such as \"The build now takes 40 seconds instead of 95.\" Under it are the facts: how long ago, how many files changed, and what's left to do.",
+        ),
+        p(
+            "The deck also keeps the quiet ones. While a project's window is open, its last session keeps a key for up to 30 days, so a side project stays in the loop too. If the session ended with a question, the key says **Your turn**. If it failed, the key flashes and says why. I can read the whole reply without opening anything.",
         ),
         h2("What can I do?"),
         p(
@@ -76,27 +85,29 @@ function buildBody(img: { left: ImageRef; plan: ImageRef }) {
             "Animation: Copilot asks a question, a knob picks the answer, and Send confirms it",
             "Answering a question from the deck.",
         ),
-        p("The other ways to keep a session progressing are as close:"),
-        li(
-            "**Keep it going:** tell it to carry on, try again after an error, or ask for a review or a test run.",
+        p(
+            "When nobody is asking me anything, one key shows the next step for the project. It reads git and GitHub, and offers the first thing that fits:",
         ),
+        li("**Commit** what isn't committed, or **open a pull request** for what is."),
+        li("**Fix the checks** that failed, or go through the changes someone asked for."),
+        li("**Merge?** when it's ready. That only opens the page, because merging is mine to do."),
         li(
-            "**Hand it over:** have Copilot write down what was done, what was decided and what's left, so a fresh session can carry on.",
+            "**Start the next issue** that nothing is blocking. If the session is getting full, it suggests a handoff first.",
         ),
-        li(
-            "**Start the next thing:** go through the issues that nothing is blocking, by name, and open one.",
+        image(
+            img.ship,
+            "The deck with five chats. Two quiet keys say Merge? and Fix checks, and one says 6 files. The screen shows the stages Plan, Build, Review and Ship, with Ship lit, and the sentence: The build now takes 40 seconds instead of 95. The Next key says Merge?, number 31.",
+            "Each quiet key says what's left. Next offers the step for the chosen one. Made-up chats again.",
         ),
         p(
-            "Anything that matters takes more than one step. An answer gets a check page before it's sent, a prompt shows in full first, and a command can't be approved with a stray press.",
+            "While one agent works, the deck points me to the one that has waited longest. That's the loop in practice: get one moving, then go where I'm needed next.",
+        ),
+        p(
+            "Anything that matters takes two presses. The first shows exactly what will be sent, and the second sends it. The agents do the work, and the decisions stay with me.",
         ),
         h2("Where it's going"),
         p(
-            `Today the deck shows me where things stand and leaves the next move to me. I want it to lead. For each project it would work out the next step in the cycle: commit, open a pull request, fix the checks, merge, or start the next issue. The screen would follow the situation, with what happened on one side and the actions that fit under my fingers. The agents do more of the work, and the decisions stay with me. [The plan is public](${REPO}/issues/50).`,
-        ),
-        image(
-            img.plan,
-            "Mock-up of the screen in six situations. When a chat needs you, each knob is an action, such as Yes, Try again or Allow once. Otherwise the left half shows the stage, Plan, Build, Review or Ship, and what happened, and the right half offers what to do next.",
-            "A mock-up of the plan. None of this is built yet.",
+            `A project can still slip out of the loop when I close its window. Next, the deck should keep those on one key if they have unfinished work, tell me what happened while I was away, and let me start an issue in a fresh session with one key. [The plan is public](${REPO}/issues/50).`,
         ),
         h2("What building it taught me"),
         p(
@@ -104,6 +115,9 @@ function buildBody(img: { left: ImageRef; plan: ImageRef }) {
         ),
         p(
             "So the deck now puts the quiet ones in front of me. An agent that's working can be left alone. The one that has stopped is where I can make a difference.",
+        ),
+        p(
+            "The second lesson came from an agent that failed with an out-of-memory error. Trying again didn't help, and neither did a fresh session or reloading its window. VS Code was sending the requests from all my windows through one of them, and that one had run out of memory. The agent that failed wasn't where the problem was. The deck now says **Memory** when that happens, and which window to look for.",
         ),
         h2("Try it"),
         p(
@@ -192,7 +206,7 @@ async function main() {
     console.log("Uploading images...");
     const hero = await uploadImage("hero.png");
     const left = await uploadImage("left.png");
-    const plan = await uploadImage("plan.png");
+    const ship = await uploadImage("ship.png");
 
     const post = {
         _type: "post",
@@ -217,7 +231,7 @@ async function main() {
                 "Running several AI agents at once? See where each Copilot session is at, what happened and what to do next, from one deck on your desk.",
             focusKeyword: "github copilot stream deck",
         },
-        body: buildBody({ left, plan }),
+        body: buildBody({ left, ship }),
     };
 
     const result = await client.createOrReplace(post);

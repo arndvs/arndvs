@@ -55,11 +55,11 @@ Braze: certified, with this public work sample; not yet run in a production role
 
 With agents building in several repos at once, a project moves as fast as the person in the loop. This plugin puts every GitHub Copilot session on a desk controller, so I can keep them all progressing.
 
-<a href="https://github.com/arndvs/agent-session-controller"><img src="public/projects/agent-session-controller/left.png" width="520" alt="A deck with four chats from different repos. Two are working, one is idle, and the key for a side project says Your turn, 3d. The screen shows the question it asked, and the keys below show that repo's open issues and pull requests."></a>
+<a href="https://github.com/arndvs/agent-session-controller"><img src="public/projects/agent-session-controller/ship.png" width="520" alt="A deck with five chats. Two quiet keys say Merge? and Fix checks, and one says 6 files. The screen shows the stage, Ship, and what happened, and the Next key says Merge?, number 31."></a>
 
-- **Where are we at?** What each chat is doing, how long it's been waiting, and its repo's open issues and pull requests.
-- **What happened?** It finished, asked me something or failed. VS Code calls a chat finished even when its last line is a question, and this catches that.
-- **What can I do?** Answer, approve, try again, hand over to a fresh chat, or open the next issue, from the deck.
+- **Where are we at?** What each chat is doing, how long it's been waiting, and what's left: files to commit, checks to fix, a pull request to merge.
+- **What happened?** A sentence from its own last reply. VS Code calls a chat finished even when its last line is a question, and this catches that.
+- **What can I do?** Answer, approve, or take the next step it offers: commit, open a pull request, fix the checks, start the next issue. Merging stays with me.
 - Connects to VS Code's Agent Host over its open protocol. Most of the code was written by Claude, with more than 100 automated tests, and I tested it on the real deck.
 
 [Repo](https://github.com/arndvs/agent-session-controller) · [Write-up](https://arndvs.com/blog/agent-session-controller)

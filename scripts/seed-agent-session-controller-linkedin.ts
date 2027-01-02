@@ -29,13 +29,11 @@ An editor window is built around one project at a time. I wanted something built
 
 So I put every GitHub Copilot session on a small deck on my desk. One look answers three questions:
 
-- Where are we at? What's moving, what's waiting for me, and for how long.
-- What happened? It finished, it asked me something, or it failed and why.
-- What can I do? Answer it, try again, hand it to a fresh session, or open the next issue.
+- Where are we at? What's moving, what's waiting for me, and what's left: 6 files to commit, checks to fix, a pull request to merge.
+- What happened? One sentence from the agent's own last reply.
+- What can I do? Answer it from the deck, or take the next step it offers: commit, open a pull request, fix the checks, start the next issue.
 
-I can do that from the deck, and stay in the project I'm in.
-
-Next, I want it to lead: work out the next step for each project, from issue to merge, and offer it. The agents do more of the work, and the decisions stay with me.
+The first press shows exactly what will be sent, and the second sends it. Nothing merges by itself. The agents do more of the work, and the decisions stay with me.
 
 It's open source, for the VSD N4 Pro on Windows. Links in the comments.
 
