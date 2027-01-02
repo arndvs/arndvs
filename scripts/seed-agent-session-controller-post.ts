@@ -80,7 +80,10 @@ function buildBody(img: { left: ImageRef; ship: ImageRef }) {
             "Closing a window doesn't finish the work either. If a project still has a question for me, files to commit or an open pull request of mine, it waits behind one **Parked** key.",
         ),
         p(
-            "Forgotten projects get loud. If a closed project needs me, or its files have sat for a day, **Parked** flashes and all four knobs pulse. One press on the alert key takes me there. The flashing stops when I open the project or put it away, and comes back a day later if what I opened still isn't finished.",
+            "Forgotten projects get loud. If a closed project needs me, **Parked** flashes and all four knobs pulse. Files that have sat for a day flash too, whether the window is open or not. One press on the alert key takes me there. The flashing stops when I open the project, and comes back a day later if it still isn't finished.",
+        ),
+        p(
+            "When I'm done with a project, I say so once. The deck shows what I'd leave behind, such as 6 files that aren't committed, and two presses take the whole project away. It comes back if something new happens in it.",
         ),
         p(
             "And when I come back from a break, the screen sums up what I missed: who needs me, what failed and what finished. One key then takes me through them, one at a time.",
@@ -136,7 +139,7 @@ function buildBody(img: { left: ImageRef; ship: ImageRef }) {
         ),
         h2("Try it"),
         p(
-            `It's open source and free. You need a VSD N4 Pro, Windows, VS Code with Copilot chats, and [OpenDeck](https://github.com/nekename/OpenDeck). The [README](${REPO}#install) has the steps, and a demo mode lets you look around with made-up chats first.`,
+            `It's open source and free. You need a VSD N4 Pro, Windows, VS Code with Copilot chats, and [OpenDeck](https://github.com/nekename/OpenDeck) with a special build of its add-on for this deck. The [README](${REPO}#install) has the steps, and a demo mode lets you look around with made-up chats first.`,
         ),
         p(
             `It's an early version, built for my own desk, and I'm [still testing parts of it](${REPO}/issues/20) on the real deck.`,
