@@ -100,6 +100,9 @@ function buildBody(img: { left: ImageRef; ship: ImageRef }) {
             "Each quiet key says what's left. Next offers the step for the chosen one. Made-up chats again.",
         ),
         p(
+            'Sometimes the agent is waiting for me and nothing says so. It opens a pull request, writes "this needs your merge," and stops, and VS Code calls that finished. The deck checks with GitHub that the pull request is open, and the key says **Merge #42**. Once I\'ve merged it, **Continue** tells the agent to go on.',
+        ),
+        p(
             "While one agent works, the deck points me to the one that has waited longest. That's the loop in practice: get one moving, then go where I'm needed next.",
         ),
         p(
@@ -118,6 +121,9 @@ function buildBody(img: { left: ImageRef; ship: ImageRef }) {
         ),
         p(
             "The second lesson came from an agent that failed with an out-of-memory error. Trying again didn't help, and neither did a fresh session or reloading its window. VS Code was sending the requests from all my windows through one of them, and that one had run out of memory. The agent that failed wasn't where the problem was. The deck now says **Memory** when that happens, and which window to look for.",
+        ),
+        p(
+            "The third lesson came from watching an agent work through a list of pull requests. Every few steps it needed me to merge one, and each time it looked finished. I also pressed a key called Open PR, expecting the page, and it asked the agent to create one instead. That key now says Create PR.",
         ),
         h2("Try it"),
         p(

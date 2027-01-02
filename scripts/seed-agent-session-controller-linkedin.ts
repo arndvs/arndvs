@@ -29,7 +29,7 @@ An editor window is built around one project at a time. I wanted something built
 
 So I put every GitHub Copilot session on a small deck on my desk. One look answers three questions:
 
-- Where are we at? What's moving, what's waiting for me, and what's left: 6 files to commit, checks to fix, a pull request to merge.
+- Where are we at? What's moving, what's waiting for me (an answer, an approval, or a merge only I can make), and what's left: 6 files to commit, checks to fix, a pull request to merge.
 - What happened? One sentence from the agent's own last reply.
 - What can I do? Answer it from the deck, or take the next step it offers: commit, open a pull request, fix the checks, start the next issue.
 
