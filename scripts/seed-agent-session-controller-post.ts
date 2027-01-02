@@ -57,7 +57,7 @@ function buildBody(img: { left: ImageRef; ship: ImageRef }) {
         ),
         image(
             img.left,
-            "The deck with four chats from different repos. Two are working, one is idle, and the key for a side project called Add a dark theme says Your turn, 3d. The screen shows its question, Want me to open the pull request, with Read it all, Open chat, No and Yes above the knobs.",
+            "The deck with four chats from different repos. Two are working, one is idle, and the key for a side project called Add a dark theme says Your turn, 3d. The screen shows its question, Want me to open the pull request, with Read it all, Mark done, No and Yes above the knobs.",
             "A side project that has been waiting for three days. Drawn by the plugin's own code, with made-up chats.",
         ),
         p(
