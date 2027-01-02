@@ -80,6 +80,9 @@ function buildBody(img: { left: ImageRef; ship: ImageRef }) {
             "Closing a window doesn't finish the work either. If a project still has a question for me, files to commit or an open pull request of mine, it waits behind one **Parked** key.",
         ),
         p(
+            "Forgotten projects get loud. If a closed project needs me, or its files have sat for a day, **Parked** flashes and all four knobs pulse. One press on the alert key takes me there. The flashing stops when I open the project or put it away, and comes back a day later if what I opened still isn't finished.",
+        ),
+        p(
             "And when I come back from a break, the screen sums up what I missed: who needs me, what failed and what finished. One key then takes me through them, one at a time.",
         ),
         h2("What can I do?"),
