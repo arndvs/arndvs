@@ -76,6 +76,12 @@ function buildBody(img: { left: ImageRef; ship: ImageRef }) {
         p(
             "The deck also keeps the quiet ones. While a project's window is open, its last session keeps a key for up to 30 days, so a side project stays in the loop too. If the session ended with a question, the key says **Your turn**. If it failed, the key flashes and says why. I can read the whole reply without opening anything.",
         ),
+        p(
+            "Closing a window doesn't finish the work either. If a project still has a question for me, files to commit or an open pull request of mine, it waits behind one **Parked** key.",
+        ),
+        p(
+            "And when I come back from a break, the screen sums up what I missed: who needs me, what failed and what finished. One key then takes me through them, one at a time.",
+        ),
         h2("What can I do?"),
         p(
             "Staying in the loop on several projects only works if helping one doesn't pull me out of another. When Copilot asks a question with choices, they appear on the deck, each above a knob. I can answer there and stay in the project I'm in.",
@@ -110,7 +116,7 @@ function buildBody(img: { left: ImageRef; ship: ImageRef }) {
         ),
         h2("Where it's going"),
         p(
-            `A project can still slip out of the loop when I close its window. Next, the deck should keep those on one key if they have unfinished work, tell me what happened while I was away, and let me start an issue in a fresh session with one key. [The plan is public](${REPO}/issues/50).`,
+            `The next step is starting work from the deck: each issue in its own fresh session, and a full session handed to a new one in one step. I also want a warning before VS Code runs out of memory, for reasons I'll get to below. [The plan is public](${REPO}/issues/50).`,
         ),
         h2("What building it taught me"),
         p(

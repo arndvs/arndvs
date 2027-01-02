@@ -4,7 +4,7 @@ One place for every public claim about Aaron Davis that appears on more than one
 
 Status values: **Confirmed** (Aaron confirmed it), **Counted** (counted from a repo on the date shown), **Resume** (taken from the current master resume, not independently counted), **Open** (surfaces disagree and nothing settles it yet).
 
-Last reviewed: 2026-11-14. Agent Session Controller added 2027-01-01.
+Last reviewed: 2026-11-14. Agent Session Controller added 2027-01-01, updated 2027-01-02.
 
 ## Identity
 
@@ -109,6 +109,8 @@ Left off the site: seven 2022 React, Redux, and Next.js intro courses.
 | Outside figure  | Bain, April 2026 survey of 293 senior technology leaders: about 21% more tasks, review time up about 91% | Sourced   | Bain Technology Report 2026, published 2026-09-29. Always link it.                                                                                                                                    |
 | Problem         | Six monitors, three or four VS Code workspaces at once, side projects forgotten for days                 | Confirmed | Aaron's words, 2027-01-01.                                                                                                                                                                            |
 | Merge handoff   | The deck shows a pull request that an agent waits for Aaron to merge, and never merges one itself        | Counted   | Version 0.11.0, automated tests. Not seen on the real deck yet, so check that before publishing the article.                                                                                          |
+| Parked          | Projects with unfinished work wait behind one key after their window is closed                           | Confirmed | Version 0.12.0. Aaron opened a parked project on the real deck, 2027-01-01. Counting pull requests came in 0.13.0, automated tests only.                                                              |
+| Away summary    | After a break, the screen says who needs Aaron, what failed and what finished                            | Counted   | Version 0.13.0, automated tests. Not seen on the real deck yet, so check that before publishing the article.                                                                                          |
 | Hardware        | VSD N4 Pro, on Windows, through OpenDeck                                                                 | Confirmed | Not an Elgato Stream Deck. Don't call it one.                                                                                                                                                         |
 | Credits         | Session Deck (Ravi Piplani), AgentDeck, opendeck-akp05                                                   | Confirmed | Goes wherever the work is described in full.                                                                                                                                                          |
 | Disclaimer      | Not made or endorsed by GitHub, Microsoft, VSD or OpenDeck                                               | Confirmed |                                                                                                                                                                                                       |
